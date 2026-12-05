@@ -1,0 +1,89 @@
+header > div:first-child {
+  width: 100%;
+}
+
+header .liquid-glass {
+  min-width: 0;
+}
+
+header a[href="#home"] {
+  min-width: 0;
+}
+
+header a[href="#home"] > span:last-child {
+  max-width: clamp(5.25rem, 22vw, 11rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  header a[href="#home"] > span[aria-hidden="true"] {
+    display: none;
+  }
+
+  header .liquid-glass {
+    gap: 0.5rem;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1440px) {
+  header nav[aria-label="Primary Navigation"] {
+    display: none !important;
+  }
+
+  header button[aria-label="Open navigation menu"],
+  header button[aria-label="Close navigation menu"] {
+    display: flex !important;
+  }
+
+  header div:has(nav[aria-label="Mobile Navigation"]) {
+    display: block !important;
+  }
+}
+
+@media (min-width: 1441px) {
+  header nav[aria-label="Primary Navigation"] {
+    gap: 0.125rem !important;
+  }
+
+  header nav[aria-label="Primary Navigation"] > a {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+    font-size: 0.8125rem !important;
+  }
+}
+
+@media (max-width: 1535px) {
+  .portrait-composition {
+    aspect-ratio: 1 / 1 !important;
+  }
+
+  .portrait-composition img {
+    object-position: center 38% !important;
+  }
+
+  .relative.will-change-transform:has(> .portrait-composition) {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .relative.will-change-transform:has(> .portrait-composition) > .animate-float-medium,
+  .relative.will-change-transform:has(> .portrait-composition) > .animate-float-slow {
+    position: relative !important;
+    inset: auto !important;
+    width: fit-content;
+    max-width: min(100%, 224px);
+  }
+
+  .relative.will-change-transform:has(> .portrait-composition) > .animate-float-medium {
+    align-self: flex-end;
+  }
+
+  .relative.will-change-transform:has(> .portrait-composition) > .animate-float-slow {
+    align-self: flex-start;
+  }
+}
