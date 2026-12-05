@@ -1,32 +1,240 @@
-/* data.js: ALL your content lives here. Edit this file only. */
-/* ============ EDIT ME: everything on the page comes from this object ============ */
-var P={
-  name:'Sourava Kumar Swain', role:'Full-Stack Developer and AI Engineer', city:'Bhubaneswar', tz:'Asia/Kolkata',
-  photo:'assets/hero.png', photoAlt:'Portrait of Sourava Kumar Swain', photoPos:'50% 20%', /* photo: 'assets/photo.jpg' (put the file in the assets folder). photoPos moves the crop, e.g. '50% 0%' shows more head room. */
-  email:'souravkumarswain3333@gmail.com', whatsapp:'+919692618822', available:true,
-  phrases:['full-stack Developer','AI Engineer','Problem Solver'],
-  socials:[['GitHub','https://github.com/sourava-coder'],['LinkedIn','https://www.linkedin.com/in/souravakumarswain'],['X','https://x.com/souravakumarswain'],['Email','souravkumarswain3333@gmail.com']],
-  about:['I design and build web products end to end: the interface, the API and the data behind it. Lately most of my work adds AI to real products, with the grounding, testing and guardrails that make it dependable.',
-         'Write two or three sentences here about what you care about, what you are working on now, and the kind of work you want next.'],
-  facts:[['Based in','Bhubaneswar, India'],['Focus','Web apps and applied AI'],['Languages','English, Hindi, Odia'],['Open to','Full-time, freelance, collaboration']],
-  skills:{
-    'Frontend':[['HTML and CSS',5],['JavaScript',5],['TypeScript',4],['React',4],['Next.js',4]],
-    'Backend':[['Python',5],['FastAPI',4],['Node.js',4],['PostgreSQL',4],['REST APIs',5]],
-    'AI and ML':[['Prompting and evaluation',4],['RAG pipelines',4],['scikit-learn',3],['PyTorch',3]],
-    'Tools':[['Git and GitHub',5],['Docker',3],['Linux',4],['Vercel and Render',4]]},
-  projects:[
-    {t:'CAMPUSLINK',cat:'AI',tags:['supabase','gitgnor','json','TypeScript','TypeScript + jsx'],big:true,
-     d:'An AI-powered campus assistant that helps students discover events, clubs, notices, resources, and opportunities across their college. It answers from verified, up-to-date campus data using AI and tool calls instead of guesses, and keeps essential information accessible even when internet connectivity is limited.',live:'https://campuslink-3-0.vercel.app',code:'https://github.com/sourava-coder/CAMPUSLINK-3.0'},
-    {t:'Portfolio Website',cat:'Web',tags:['HTML','JavaScript','CSS'],d:'Sourava Kumar Swain’s portfolio website showcases him as a Full Stack Developer and AI Engineer. It features skills, projects, internships, awards, education, certifications, and a resume. Visitors can contact him for freelance work, collaborations, or jobs. The design is mobile-friendly with dark mode.',live:'https://sourava-portfolio-new.vercel.app',code:'https://github.com/sourava-coder/SOURAVA-PORTFOLIO-NEW'},
-    {t:'Gully Cricket',cat:'Web',tags:['HTML','json','react','Render'],d:'A retro, synthwave-flavoured music player themed like an old-school desi street cricket field. Play a YouTube / YouTube Music playlist ',live:'#',code:'#'},
-    {t:'Scientific Calculator',cat:'App',tags:['HTML','CSS','JavaScript'],d:'A simple yet powerful scientific calculator with a clean, intuitive interface.',live:'https://scientific-calculator-new2.vercel.app',code:'https://github.com/sourava-coder/Scientific-calculator'},
-    {t:'Durga Mata Scetch',cat:'App',tags:['Python','gitignore'],d:'A Simple Durga Mata Scetch For Durga Puja using Python and Git.',live:'https://github.com/sourava-coder/DURGA-MATA-SCETCH',code:'https://github.com/sourava-coder/DURGA-MATA-SCETCH'}],
-  journey:[
-    {w:'2029 to now',t:'Software Developer',o:'Ayush Technology',d:'Working as a software developer, contributing to the development of web applications and AI solutions, focusing on delivering high-quality code and innovative features.'},
-    {w:'2028',t:'BPUT Hackathon 2028',o:'BPUT',d:'Won first place in the BPUT Hackathon, leading a team of developers to create an innovative solution that addressed a real-world problem.'},
-    {w:'2027',t:'Python Programming',o:'Ayush Technology',d:'Master the fundamentals and advanced concepts of Python, including frameworks and application development.'}],
-  education:[{t:'B.Tech',o:'Bhubaneswar Engineering College',w:'2026 to 2030',d:'Bhubaneswar, Computer Science Engineering.'},{t:'Higher secondary',o:'UNOPOS Higher Secondary School of Science',w:'2024 to 2026',d:'Science and CHSE.'}],
-  certs:[{t:'QuizOff 2026 India\'s Biggest AI Quiz Competition',o:'Team Unstop',w:'2026'},{t:'Certificate name',o:'Issuer',w:'2027'},{t:'Certificate name',o:'Issuer',w:'2030'}],
-  summary:'Full-stack developer and AI engineer who ships dependable products, from interface to database to model.'
+// Edit this file to update the public portfolio. Keep the existing section names.
+window.PORTFOLIO_CONTENT = {
+  brand: {
+    name: "Sourava Kumar Swain",
+    fullName: "Sourava Kumar Swain",
+    role: "Full-Stack Developer",
+    greeting: "Hello, I'm",
+    availability: "Open to Opportunities",
+    heroDescription:
+      "I build modern digital experiences and interactive web applications using creative design and modern technologies.",
+    floatingCardTitle: "Building Something Great",
+    floatingQuote: "Dream Bigger, Code Better.",
+    portraitLightSrc: "/images/hero-light.jpeg",
+    portraitDarkSrc: "/images/hero-dark.jpeg",
+    portraitAlt: "Portrait of Sourava Kumar Swain",
+    resumeUrl:
+      "https://xqnipptazwqvzugfcwgg.supabase.co/storage/v1/object/public/portfolio/resume/eb54dc4efb234450bc5c558f306f7a751493f89d9fea2ac6baf26886a64b5705.pdf",
+  },
+  navItems: [
+    { id: "home", label: "Home" },
+    { id: "about", label: "About" },
+    { id: "projects", label: "Projects" },
+    { id: "skills", label: "Skills" },
+    { id: "education", label: "Education" },
+    { id: "experience", label: "Experience" },
+    { id: "contact", label: "Contact" },
+  ],
+  heroTechIcons: [
+    { id: "react", name: "React" },
+    { id: "javascript", name: "JavaScript" },
+    { id: "nodejs", name: "Node.js" },
+    { id: "python", name: "Python" },
+    { id: "java", name: "Java" },
+    { id: "github", name: "GitHub" },
+  ],
+  about: {
+    heading: "Beyond the Code",
+    lead:
+      "I'm Sourava Kumar Swain, a Computer Science and Engineering student passionate about full-stack development, modern web technologies and creative digital experiences.",
+    pillars: [
+      {
+        label: "Developer Journey",
+        title: "From Curiosity to Full-Stack Craft",
+        content:
+          "Started by experimenting with interactive web layouts and core programming in C, Java, and Python, then evolved into designing complete end-to-end applications with React, Node.js, FastAPI, and modern databases.",
+      },
+      {
+        label: "Academic Foundation",
+        title: "Computer Science & Engineering",
+        content:
+          "Pursuing B.Tech in Computer Science and Engineering at Bhubaneswar Engineering College, combining software engineering fundamentals with hands-on product building.",
+      },
+      {
+        label: "Development Interests",
+        title: "Interactive Web & Practical Systems",
+        content:
+          "Focused on sculptural UI engineering, real-time web interactions, computer-vision browser experiences, and utility-driven applications built for everyday usability.",
+      },
+      {
+        label: "Career Goals",
+        title: "Shipping High-Impact Digital Products",
+        content:
+          "Aiming to collaborate with forward-thinking engineering teams and build scalable full-stack software where clean architecture meets memorable user experience.",
+      },
+    ],
+  },
+  projects: [
+    {
+      id: "campuslink",
+      title: "CAMPUSLINK",
+      category: "AI",
+      description:
+        "An AI-powered campus assistant that helps students discover events, clubs, notices, resources, and opportunities across their college. It answers from verified campus data using AI and tool calls, and keeps essential information accessible even when connectivity is limited.",
+      techStack: ["Supabase", "JSON", "TypeScript", "JSX"],
+      liveUrl: "https://campuslink-3-0.vercel.app",
+      githubUrl: "https://github.com/sourava-coder/CAMPUSLINK-3.0",
+      previewTheme: "gallery",
+    },
+    {
+      id: "portfolio-website",
+      title: "Portfolio Website",
+      category: "Web",
+      description:
+        "Sourava Kumar Swain’s portfolio showcases his work as a Full-Stack Developer and AI Engineer, including projects, skills, experience, education, and contact information in a mobile-friendly design.",
+      techStack: ["HTML", "JavaScript", "CSS"],
+      liveUrl: "https://sourava-portfolio-new.vercel.app",
+      githubUrl: "https://github.com/sourava-coder/SOURAVA-PORTFOLIO-NEW",
+      previewTheme: "gallery",
+    },
+    {
+      id: "gully-cricket",
+      title: "Gully Cricket",
+      category: "Web",
+      description:
+        "A retro, synthwave-flavoured music player styled like an old-school desi street cricket field, with YouTube and YouTube Music playlist support.",
+      techStack: ["HTML", "JSON", "React", "Render"],
+      previewTheme: "gallery",
+    },
+    {
+      id: "scientific-calculator",
+      title: "Scientific Calculator",
+      category: "App",
+      description:
+        "A simple yet powerful scientific calculator with a clean, intuitive interface.",
+      techStack: ["HTML", "CSS", "JavaScript"],
+      liveUrl: "https://scientific-calculator-new2.vercel.app",
+      githubUrl: "https://github.com/sourava-coder/Scientific-calculator",
+      previewTheme: "periodic",
+    },
+    {
+      id: "durga-mata-sketch",
+      title: "Durga Mata Sketch",
+      category: "App",
+      description: "A Durga Puja sketch created with Python.",
+      techStack: ["Python", "Git"],
+      liveUrl: "https://github.com/sourava-coder/DURGA-MATA-SCETCH",
+      githubUrl: "https://github.com/sourava-coder/DURGA-MATA-SCETCH",
+      previewTheme: "gallery",
+    },
+  ],
+  skillCategories: [
+    {
+      id: "programming",
+      title: "Programming",
+      subtitle: "Core languages for algorithms, systems & application logic",
+      items: ["C", "Java", "Python", "JavaScript"],
+    },
+    {
+      id: "frontend",
+      title: "Frontend",
+      subtitle: "Modern interfaces, styling systems & interactive components",
+      items: ["HTML", "CSS", "React"],
+    },
+    {
+      id: "backend",
+      title: "Backend",
+      subtitle: "RESTful services, server runtimes & API engineering",
+      items: ["Node.js", "Express.js", "FastAPI"],
+    },
+    {
+      id: "database",
+      title: "Database",
+      subtitle: "Relational, document & real-time cloud data stores",
+      items: ["MongoDB", "MySQL", "Supabase", "Firebase"],
+    },
+    {
+      id: "tools",
+      title: "Tools",
+      subtitle: "Development environments, version control & UI design",
+      items: ["VS Code", "Git", "GitHub", "Android Studio", "Figma"],
+    },
+  ],
+  education: [
+    {
+      id: "btech-cse",
+      period: "2026 – 2030",
+      title: "B.Tech in Computer Science and Engineering",
+      institution: "Bhubaneswar Engineering College",
+      location: "Bhubaneswar, India",
+      description:
+        "Studying core computer science fundamentals, data structures, algorithms, software engineering, and full-stack web architecture.",
+      type: "degree",
+    },
+    {
+      id: "higher-secondary",
+      period: "2024 – 2026",
+      title: "Higher Secondary Education (Science — CHSE)",
+      institution: "UNOPOS Higher Secondary School of Science",
+      location: "Odisha, India",
+      description:
+        "Completed senior secondary studies in Science with a strong focus on mathematics, analytical reasoning, and foundational computing.",
+      type: "school",
+    },
+    {
+      id: "quizoff-2026",
+      period: "2026",
+      title: "QuizOff 2026 — India's Biggest AI Quiz Competition",
+      institution: "Team Unstop",
+      description:
+        "Certification earned for participating in national-level AI technology and problem-solving competition.",
+      type: "certification",
+    },
+  ],
+  achievements: [
+    {
+      id: "fullstack-builds",
+      period: "2025 – Present",
+      category: "Development",
+      title: "Full-Stack Product & Interactive Web Engineering",
+      organization: "Independent Projects",
+      description:
+        "Designed, built, and deployed end-to-end applications including UdhaarDesk, Mobile Gallery, and interactive browser experiences using React, TypeScript, Node.js, and FastAPI.",
+      link: "https://github.com/sourava-coder",
+    },
+    {
+      id: "interactive-web-lab",
+      period: "2025 – 2026",
+      category: "Projects",
+      title: "Creative Web & Computer Vision Experiments",
+      organization: "Netlify & Vercel Deployments",
+      description:
+        "Shipped interactive browser projects such as Webcam Hand Control Puzzle, Periodic Table Animation, and Tower Blocker focusing on fluid motion and tactile UX.",
+      link: "https://webcam-handcontrol-puzzle.netlify.app",
+    },
+    {
+      id: "quizoff-cert",
+      period: "2026",
+      category: "Certification",
+      title: "QuizOff 2026 — India's Biggest AI Quiz Competition",
+      organization: "Team Unstop",
+      description:
+        "Recognized participant in AI concepts, modern tooling, and applied reasoning assessment.",
+    },
+  ],
+  contact: {
+    heading: "Let's Create Something Great",
+    email: "souravkumarswain3333@gmail.com",
+    location: "Bhubaneswar, India",
+    socials: [
+      {
+        id: "linkedin",
+        label: "LinkedIn",
+        url: "https://linkedin.com/souravakumarswain/",
+        handle: "/in/souravakumarswain",
+      },
+      {
+        id: "github",
+        label: "GitHub",
+        url: "https://github.com/sourava-coder",
+        handle: "@sourava-coder",
+      },
+      {
+        id: "instagram",
+        label: "Instagram",
+        url: "https://instagram.com/still.sourav_.99",
+        handle: "@still.sourav_.99",
+      },
+    ],
+  },
 };
-/* ================================================================================ */
