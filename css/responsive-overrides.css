@@ -29,19 +29,37 @@ header a[href="#home"] > span:last-child {
   }
 }
 
-@media (min-width: 1024px) and (max-width: 1440px) {
+@media (min-width: 768px) and (max-width: 1440px) {
   header nav[aria-label="Primary Navigation"] {
-    display: none !important;
+    display: flex !important;
+    gap: 0 !important;
+  }
+
+  header nav[aria-label="Primary Navigation"] > a {
+    padding: 0.25rem !important;
+    font-size: 0.75rem !important;
+    white-space: nowrap;
   }
 
   header button[aria-label="Open navigation menu"],
   header button[aria-label="Close navigation menu"] {
-    display: flex !important;
+    display: none !important;
   }
 
-  header div:has(nav[aria-label="Mobile Navigation"]) {
-    display: block !important;
+  header .liquid-glass:has(> nav[aria-label="Mobile Navigation"]) {
+    display: none !important;
   }
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  header div:has(> a[href="#contact"]) {
+    display: none !important;
+  }
+}
+
+header nav[aria-label="Primary Navigation"] a,
+header nav[aria-label="Mobile Navigation"] a {
+  color: var(--text-primary) !important;
 }
 
 @media (min-width: 1441px) {
@@ -54,6 +72,92 @@ header a[href="#home"] > span:last-child {
     padding-right: 0.5rem !important;
     font-size: 0.8125rem !important;
   }
+}
+
+/* Liquid-glass tuning: zero blur, doubled vibrancy, and a subtle refractive lens. */
+.liquid-glass,
+.liquid-glass-tile {
+  --liquid-glass-vibrancy: 2.00;
+  --liquid-glass-blur-radius: 0px;
+  --liquid-glass-reflection-height: 14%;
+  --liquid-glass-refraction-amount: 1px;
+  backdrop-filter: blur(var(--liquid-glass-blur-radius)) saturate(var(--liquid-glass-vibrancy)) contrast(1.03);
+  -webkit-backdrop-filter: blur(var(--liquid-glass-blur-radius)) saturate(var(--liquid-glass-vibrancy)) contrast(1.03);
+}
+
+.liquid-glass {
+  box-shadow:
+    0 24px 60px -18px var(--glass-shadow),
+    0 8px 22px -8px var(--glass-ambient),
+    var(--liquid-glass-refraction-amount) 0 0 rgba(255, 75, 170, 0.16),
+    inset var(--liquid-glass-refraction-amount) 0 0 rgba(75, 210, 255, 0.16),
+    inset 0 1px 0 var(--glass-inner-highlight),
+    inset 0 -1px #ffffff2e,
+    inset 1px 0 9px -4px #ffffff3d;
+}
+
+.liquid-glass-tile {
+  box-shadow:
+    0 20px 42px -12px #11111129,
+    var(--liquid-glass-refraction-amount) 0 0 rgba(255, 75, 170, 0.14),
+    inset var(--liquid-glass-refraction-amount) 0 0 rgba(75, 210, 255, 0.14),
+    inset 0 1px #ffffffdb,
+    inset 0 -1px 3px #11111109;
+}
+
+.liquid-glass:not(.liquid-glass-interactive)::before,
+.liquid-glass-tile:not(.liquid-glass-interactive)::before,
+.liquid-glass-interactive::before {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.2) 0,
+      rgba(255, 255, 255, 0.06) var(--liquid-glass-reflection-height),
+      transparent calc(var(--liquid-glass-reflection-height) + var(--liquid-glass-reflection-height))
+    ),
+    linear-gradient(
+      90deg,
+      rgba(75, 210, 255, 0.1),
+      transparent 4%,
+      transparent 96%,
+      rgba(255, 75, 170, 0.1)
+    ),
+    radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--spec-sheen) 0%, rgba(168, 255, 0, 0.13) 26%, transparent 68%);
+}
+
+.liquid-glass:not(.liquid-glass-interactive)::before,
+.liquid-glass-tile:not(.liquid-glass-interactive)::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+  opacity: 0.72;
+  z-index: 1;
+}
+
+.liquid-glass-interactive::before {
+  opacity: 0.42;
+}
+
+html.dark .liquid-glass {
+  box-shadow:
+    0 28px 68px -18px #000000b8,
+    0 9px 24px -8px #00000075,
+    var(--liquid-glass-refraction-amount) 0 0 rgba(255, 75, 170, 0.2),
+    inset var(--liquid-glass-refraction-amount) 0 0 rgba(75, 210, 255, 0.2),
+    inset 0 1px #ffffff3d,
+    inset 0 -1px #ffffff0b,
+    inset 1px 0 9px -4px #ffffff24;
+}
+
+html.dark .liquid-glass-tile {
+  box-shadow:
+    0 22px 48px -12px #000000b5,
+    var(--liquid-glass-refraction-amount) 0 0 rgba(255, 75, 170, 0.2),
+    inset var(--liquid-glass-refraction-amount) 0 0 rgba(75, 210, 255, 0.2),
+    inset 0 1px #ffffff40,
+    inset 0 -1px 3px #0000005c;
 }
 
 @media (max-width: 1535px) {
